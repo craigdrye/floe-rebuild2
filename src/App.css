@@ -149,12 +149,13 @@ h1 {
   line-height: 0.95;
 }
 
-.welcome-copy p:last-child {
+.welcome-line {
   width: min(520px, 100%);
-  margin: 0 auto;
+  margin: -8px auto 0;
   color: #395a53;
   font-size: 18px;
   line-height: 1.45;
+  text-align: center;
 }
 
 .welcome-art-wrap {

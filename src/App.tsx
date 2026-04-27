@@ -1557,16 +1557,14 @@ function App() {
       <main>
         <section className="welcome-page" aria-label="Welcome to Floe Cuttlefish">
           <div className="welcome-copy">
-            <p className="eyebrow">Floe</p>
             <h1>Learn anything with Floe Cuttlefish</h1>
-            <p>
-              Pick a thing, wobble bravely into it, and let the little reef of questions become a
-              route.
-            </p>
           </div>
           <div className="welcome-art-wrap">
             <img className="welcome-art" src={welcomeCharacter} alt="Floe Cuttlefish character" />
           </div>
+          <p className="welcome-line">
+            Pick a thing, wobble bravely into it, and let the little reef of questions become a route.
+          </p>
           <button className="welcome-cta" onClick={() => setShowWelcome(false)}>
             <Sparkles size={19} />
             Lets go
