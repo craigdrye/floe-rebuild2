@@ -159,6 +159,33 @@ h1 {
   text-align: center;
 }
 
+.age-select {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: -8px;
+}
+
+.age-select button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #cfe0d7;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #35534a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.age-select button.active {
+  border-color: #2a7f66;
+  background: #e6f5ef;
+  color: #1e654f;
+}
+
 .welcome-art-wrap {
   width: min(430px, 88vw);
   aspect-ratio: 1 / 1;
@@ -210,42 +237,8 @@ h1 {
   font-size: 26px;
 }
 
-.track-search {
-  margin-bottom: 12px;
-}
-
-.track-search input {
-  width: min(520px, 100%);
-  min-height: 46px;
-  padding: 0 14px;
-  border: 1px solid #cfe0d7;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.86);
-  color: #20352e;
-  font: inherit;
-}
-
-.track-search input::placeholder {
-  color: #7a8e87;
-}
-
-.top-course-label {
-  margin-bottom: 8px;
-}
-
-.top-course-wrap {
-  width: min(440px, 100%);
-  margin-bottom: 12px;
-}
-
-.top-courses-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
 .course-browser {
-  margin-top: 18px;
+  margin-top: 8px;
   padding: 14px 16px 16px;
   border: 1px solid #d8e7df;
   border-radius: 8px;
@@ -479,11 +472,12 @@ h1 {
 
 .cuttlefish {
   position: relative;
-  width: 118px;
-  height: 118px;
-  flex: 0 0 118px;
+  width: 170px;
+  height: 170px;
+  flex: 0 0 170px;
   display: grid;
   place-items: center;
+  transform: translateY(-10px);
 }
 
 .cuttlefish picture,
@@ -1202,17 +1196,9 @@ button {
   }
 
   .cuttlefish {
-    width: 98px;
-    height: 98px;
-    flex-basis: 98px;
-  }
-
-  .top-course-wrap {
-    width: min(100%, 520px);
-  }
-
-  .top-courses-grid {
-    grid-template-columns: 1fr 1fr;
+    width: 142px;
+    height: 142px;
+    flex-basis: 142px;
   }
 
   .all-courses-grid {
@@ -1298,9 +1284,9 @@ button {
   }
 
   .cuttlefish {
-    width: 88px;
-    height: 88px;
-    flex-basis: 88px;
+    width: 127px;
+    height: 127px;
+    flex-basis: 127px;
   }
 
   .mission h2,
@@ -1316,10 +1302,6 @@ button {
     min-height: 190px;
     gap: 8px;
     padding: 12px;
-  }
-
-  .top-courses-grid {
-    grid-template-columns: 1fr 1fr;
   }
 
   .all-courses-grid {

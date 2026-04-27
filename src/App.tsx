@@ -44,7 +44,11 @@ type Topic =
   | 'Supply Chain'
   | 'Technical Sales'
   | 'UX Research'
+  | 'AP'
+  | 'A-level'
+  | 'Primary'
 type QuestionKind = 'quick' | 'deep'
+type AgeGroup = 'primary' | 'high' | 'university' | 'career'
 
 type Track = {
   id: string
@@ -53,6 +57,7 @@ type Track = {
   status: 'playable' | 'soon'
   accent: string
   discipline: string
+  ageGroup: AgeGroup
   icon: ReactNode
   skills: string[]
 }
@@ -396,6 +401,108 @@ function makeSimpleQuestion(
 }
 
 const courseTestQuestions: Record<string, Question[]> = {
+  primary: [
+    makeSimpleQuestion(12001, 'Primary', 'Number Reef', 'Friendly fractions',
+      'Which fraction is the largest?',
+      '3/4',
+      [
+        ['1/2', 'One half is smaller than three quarters.', 'Think of a pizza: 3/4 means more slices than 1/2.'],
+        ['2/5', 'Two fifths is less than one half.', 'Use a common denominator or decimal to compare quickly.'],
+        ['1/3', 'One third is smaller than one half and much smaller than three quarters.', 'Bigger denominator means smaller pieces when the numerator is the same.'],
+      ]),
+    makeSimpleQuestion(12002, 'Primary', 'Logic Lagoon', 'Pattern step',
+      'What comes next: 2, 4, 8, 16, ?',
+      '32',
+      [
+        ['20', 'This adds 4, but the sequence is doubling each time.', 'Check whether each step uses the same rule.'],
+        ['24', 'This mixes different rules and breaks the doubling pattern.', 'Multiply by 2 from one term to the next.'],
+        ['30', '30 is close to 32 but does not match the rule.', 'Use exact operations, not rough estimates.'],
+      ]),
+    makeSimpleQuestion(12003, 'Primary', 'Word Dock', 'Reading detail',
+      'A story says: "Mia packed a coat because the sky was dark and windy." Why did Mia pack a coat?',
+      'She expected cold or bad weather',
+      [
+        ['She wanted to swim', 'Dark, windy weather does not suggest swimming.', 'Use clues from the sentence.'],
+        ['She forgot her shoes', 'The sentence only explains coat choice.', 'Answer the exact question asked.'],
+        ['She bought a new coat yesterday', 'That detail is not in the sentence.', 'Do not invent details that are not provided.'],
+      ]),
+    makeSimpleQuestion(12004, 'Primary', 'Curiosity Cove', 'Simple science',
+      'Which is an example of evaporation?',
+      'A puddle slowly disappearing on a sunny day',
+      [
+        ['Ice turning into water', 'That is melting, not evaporation.', 'Evaporation is liquid to gas.'],
+        ['Water freezing into ice', 'That is freezing, not evaporation.', 'Look for water turning into vapor.'],
+        ['Rain falling from clouds', 'That is precipitation.', 'Evaporation happens before clouds form.'],
+      ]),
+  ],
+  ap: [
+    makeSimpleQuestion(13001, 'AP', 'AP Calculus Pier', 'Derivative intuition',
+      'If f(x) = x^2, what is f\'(3)?',
+      '6',
+      [
+        ['3', 'That is x, not 2x evaluated at x = 3.', 'Derivative of x^2 is 2x, then substitute x = 3.'],
+        ['9', '9 is f(3), not f\'(3).', 'Distinguish function value from slope.'],
+        ['12', 'That doubles twice.', 'Use 2x once for the derivative.'],
+      ]),
+    makeSimpleQuestion(13002, 'AP', 'AP Biology Reef', 'Cell transport',
+      'What best describes osmosis?',
+      'Movement of water across a selectively permeable membrane',
+      [
+        ['Movement of glucose using ATP pumps', 'That describes active transport of solutes, not osmosis.', 'Osmosis focuses on water movement.'],
+        ['Random movement of all molecules equally', 'That is diffusion in general, not the specific membrane-water concept.', 'Osmosis is water plus membrane context.'],
+        ['Cell division into two daughter cells', 'That is mitosis.', 'Separate transport processes from cell-cycle processes.'],
+      ]),
+    makeSimpleQuestion(13003, 'AP', 'AP U.S. History Dock', 'Document analysis',
+      'In a DBQ-style essay, what should come immediately after your thesis?',
+      'Evidence and analysis that directly supports the thesis',
+      [
+        ['A full biography of every historical figure', 'Background can help but does not replace argument support.', 'Prioritize claim-evidence-reasoning.'],
+        ['A completely new unrelated claim', 'That breaks argument coherence.', 'Keep paragraphs tied to the thesis.'],
+        ['Only quotes with no explanation', 'Quotes alone are not analysis.', 'Explain how evidence proves your point.'],
+      ]),
+    makeSimpleQuestion(13004, 'AP', 'AP Statistics Lagoon', 'Sampling method',
+      'Why is random sampling important in surveys?',
+      'It helps reduce selection bias and improves representativeness',
+      [
+        ['It guarantees perfect accuracy', 'Random sampling reduces bias but does not remove all error.', 'Remember margin of error and sample size effects.'],
+        ['It makes every answer true', 'Sampling method does not change truth values of responses.', 'It improves inference quality.'],
+        ['It removes the need for sample size', 'Small random samples can still be noisy.', 'Method and size both matter.'],
+      ]),
+  ],
+  alevel: [
+    makeSimpleQuestion(14001, 'A-level', 'A-level Maths Dock', 'Quadratic roots',
+      'For x^2 - 5x + 6 = 0, what are the roots?',
+      'x = 2 and x = 3',
+      [
+        ['x = -2 and x = -3', 'Signs are incorrect for this factorization.', 'Factor as (x - 2)(x - 3).'],
+        ['x = 1 and x = 6', 'Those values multiply to 6 but do not sum to 5 in the right way for roots.', 'Check both product and middle term structure.'],
+        ['x = 0 and x = 6', 'That does not satisfy the equation.', 'Substitute back to verify roots.'],
+      ]),
+    makeSimpleQuestion(14002, 'A-level', 'A-level Physics Reef', 'Kinematics basics',
+      'An object accelerates uniformly from rest at 2 m/s^2 for 4 seconds. Final velocity?',
+      '8 m/s',
+      [
+        ['2 m/s', 'That is the acceleration value, not final velocity.', 'Use v = u + at.'],
+        ['4 m/s', 'That uses time only and ignores acceleration magnitude.', 'Multiply acceleration by time from rest.'],
+        ['16 m/s', 'That over-multiplies by applying the rule twice.', 'Single-step substitution gives v = 0 + 2*4.'],
+      ]),
+    makeSimpleQuestion(14003, 'A-level', 'A-level Chemistry Cove', 'Mole concept',
+      'What is one mole?',
+      '6.022 x 10^23 particles of a substance',
+      [
+        ['The mass of one gram exactly', 'One mole is a counting unit, not always one gram.', 'Molar mass links grams to moles by substance.'],
+        ['The number of atoms in one molecule', 'Atoms per molecule depend on chemical formula.', 'A mole counts entities, whatever those entities are.'],
+        ['A fixed volume of any gas at any condition', 'Gas volume depends on temperature and pressure.', 'Use particle count as the core definition.'],
+      ]),
+    makeSimpleQuestion(14004, 'A-level', 'A-level Economics Lagoon', 'Price elasticity',
+      'If demand changes a lot when price changes slightly, demand is:',
+      'Price elastic',
+      [
+        ['Price inelastic', 'Inelastic demand changes little with price changes.', 'Large responsiveness means elastic.'],
+        ['Perfectly fixed', 'Perfectly fixed means no response.', 'The prompt says demand changes a lot.'],
+        ['Unit free', 'This is not an elasticity category.', 'Use the standard elastic/inelastic classification.'],
+      ]),
+  ],
   ml: [
     makeSimpleQuestion(2001, 'ML', 'Metrics Reef', 'Precision vs recall',
       'A fraud model flags transactions for review. Missing fraud is costly, but reviewing extra legitimate transactions is acceptable. Which metric should you prioritize?',
@@ -777,12 +884,46 @@ const dailyQuotes = [
 
 const tracks: Track[] = [
   {
+    id: 'primary',
+    title: 'Primary Foundations',
+    subtitle: 'Math, reading, logic, and science basics for younger learners.',
+    status: 'playable',
+    accent: '#2a8f82',
+    discipline: 'Academics',
+    ageGroup: 'primary',
+    icon: <Star size={24} />,
+    skills: ['Numbers', 'Reading', 'Logic'],
+  },
+  {
+    id: 'ap',
+    title: 'AP Subjects',
+    subtitle: 'Advanced high school style questions across AP math, science, history, and stats.',
+    status: 'playable',
+    accent: '#2c78a0',
+    discipline: 'Academics',
+    ageGroup: 'high',
+    icon: <BookOpen size={24} />,
+    skills: ['Calculus', 'Biology', 'History'],
+  },
+  {
+    id: 'alevel',
+    title: 'A-level Subjects',
+    subtitle: 'A-level style maths, physics, chemistry, and economics practice.',
+    status: 'playable',
+    accent: '#4668b5',
+    discipline: 'Academics',
+    ageGroup: 'high',
+    icon: <GraduationCap size={24} />,
+    skills: ['Maths', 'Physics', 'Economics'],
+  },
+  {
     id: 'quant',
     title: 'Quant Finance Interview',
     subtitle: 'Probability, game theory, expected value, statistics, and brainteaser stamina.',
     status: 'playable',
     accent: '#1f7a62',
     discipline: 'Finance',
+    ageGroup: 'career',
     icon: <LineChart size={24} />,
     skills: ['Bayes', 'EV', 'Backward induction'],
   },
@@ -793,6 +934,7 @@ const tracks: Track[] = [
     status: 'playable',
     accent: '#236f9f',
     discipline: 'Finance',
+    ageGroup: 'career',
     icon: <BookOpen size={24} />,
     skills: ['EPS', 'P/E', 'Forecasts'],
   },
@@ -803,6 +945,7 @@ const tracks: Track[] = [
     status: 'playable',
     accent: '#2f8f7a',
     discipline: 'Healthcare',
+    ageGroup: 'career',
     icon: <Heart size={24} />,
     skills: ['Triage', 'Evidence', 'Safety'],
   },
@@ -813,6 +956,7 @@ const tracks: Track[] = [
     status: 'playable',
     accent: '#5d65c9',
     discipline: 'Technology',
+    ageGroup: 'university',
     icon: <FlaskConical size={24} />,
     skills: ['Metrics', 'Models', 'A/B tests'],
   },
@@ -823,6 +967,7 @@ const tracks: Track[] = [
     status: 'playable',
     accent: '#b45c36',
     discipline: 'Technology',
+    ageGroup: 'university',
     icon: <Code2 size={24} />,
     skills: ['DSA', 'Systems', 'Debugging'],
   },
@@ -833,6 +978,7 @@ const tracks: Track[] = [
     status: 'playable',
     accent: '#9561b8',
     discipline: 'Research',
+    ageGroup: 'university',
     icon: <Microscope size={24} />,
     skills: ['Papers', 'Causality', 'Methods'],
   },
@@ -843,6 +989,7 @@ const tracks: Track[] = [
     status: 'playable',
     accent: '#4c7f9f',
     discipline: 'Healthcare',
+    ageGroup: 'career',
     icon: <ShieldQuestion size={24} />,
     skills: ['Pathways', 'Claims', 'Audits'],
   },
@@ -853,6 +1000,7 @@ const tracks: Track[] = [
     status: 'playable',
     accent: '#b15d7a',
     discipline: 'Healthcare',
+    ageGroup: 'career',
     icon: <Heart size={24} />,
     skills: ['Consent', 'Protocol', 'Safety'],
   },
@@ -863,6 +1011,7 @@ const tracks: Track[] = [
     status: 'playable',
     accent: '#9a6a2f',
     discipline: 'Operations',
+    ageGroup: 'career',
     icon: <Target size={24} />,
     skills: ['Forecasts', 'Inventory', 'Flow'],
   },
@@ -873,6 +1022,7 @@ const tracks: Track[] = [
     status: 'playable',
     accent: '#a05f8f',
     discipline: 'Commercial',
+    ageGroup: 'career',
     icon: <Calculator size={24} />,
     skills: ['Discovery', 'ROI', 'Pilots'],
   },
@@ -883,12 +1033,18 @@ const tracks: Track[] = [
     status: 'playable',
     accent: '#497d5f',
     discipline: 'Design',
+    ageGroup: 'university',
     icon: <Brain size={24} />,
     skills: ['Interviews', 'Usability', 'Synthesis'],
   },
 ]
 
-const disciplines = ['All', ...Array.from(new Set(tracks.map((track) => track.discipline)))]
+const ageOptions: { id: AgeGroup; label: string }[] = [
+  { id: 'primary', label: 'Primary' },
+  { id: 'high', label: 'High' },
+  { id: 'university', label: 'University' },
+  { id: 'career', label: 'Career' },
+]
 
 const welcomeCharacters = [
   '/assets/welcome/welcome-cuttlefish-rainbow.png',
@@ -1407,6 +1563,12 @@ function rewordQuestion(base: Question, mode: number): Question {
       'Story version. You are the bridge between a buyer with a real problem and a product with limits. Earn trust by diagnosing before pitching.',
     'UX Research':
       'Story version. The user is not on trial; the design is. Ask what behavior reveals, what evidence supports, and what assumption needs testing.',
+    AP:
+      'Story version. Treat this like a timed AP section: identify the tested concept fast, remove distractors, and justify the answer with one clear principle.',
+    'A-level':
+      'Story version. Work methodically: define the rule, apply the formula cleanly, and check units or logic before locking your answer.',
+    Primary:
+      'Story version. Keep it simple and concrete. Use clear clues, basic patterns, and one-step reasoning to choose the best answer.',
   }
 
   return {
@@ -1425,7 +1587,7 @@ function App() {
   const [showWelcome, setShowWelcome] = useState(true)
   const [welcomeCharacter] = useState(loadWelcomeCharacter)
   const [welcomeLine] = useState(loadWelcomeLine)
-  const [trackQuery, setTrackQuery] = useState('')
+  const [selectedAge, setSelectedAge] = useState<AgeGroup>('career')
   const [selectedDiscipline, setSelectedDiscipline] = useState('All')
   const [screen, setScreen] = useState<'map' | 'lesson'>('map')
   const [index, setIndex] = useState(0)
@@ -1459,13 +1621,11 @@ function App() {
   const completedCount = progress.solved.filter((id) => dailyQuestions.some((q) => q.id === id)).length
   const currentEnergy = progress.energy ?? 5
   const currentXp = progress.xp ?? 0
-  const filteredTracks = tracks.filter((track) => {
-    if (selectedDiscipline !== 'All' && track.discipline !== selectedDiscipline) return false
-    if (!trackQuery.trim()) return true
-    const haystack = `${track.title} ${track.subtitle} ${track.skills.join(' ')}`.toLowerCase()
-    return haystack.includes(trackQuery.trim().toLowerCase())
-  })
-  const topCourseGrid = tracks.slice(0, 4)
+  const ageFilteredTracks = tracks.filter((track) => track.ageGroup === selectedAge)
+  const visibleTracks = ageFilteredTracks.filter((track) =>
+    selectedDiscipline === 'All' ? true : track.discipline === selectedDiscipline,
+  )
+  const ageDisciplines = ['All', ...Array.from(new Set(ageFilteredTracks.map((track) => track.discipline)))]
   const todayMapLocations = useMemo(
     () =>
       mapScenery.map((place) => {
@@ -1573,12 +1733,27 @@ function App() {
       <main>
         <section className="welcome-page" aria-label="Welcome to Floe Cuttlefish">
           <div className="welcome-copy">
-            <h1>Learn the thing with Floe Cuttlefish</h1>
+            <h1>Learn the thing with Floe</h1>
           </div>
           <div className="welcome-art-wrap">
             <img className="welcome-art" src={welcomeCharacter} alt="Floe Cuttlefish character" />
           </div>
           <p className="welcome-line">{welcomeLine}</p>
+          <div className="age-select" aria-label="Choose learning stage">
+            {ageOptions.map((option) => (
+              <button
+                key={option.id}
+                className={selectedAge === option.id ? 'active' : ''}
+                onClick={() => {
+                  setSelectedAge(option.id)
+                  setSelectedDiscipline('All')
+                }}
+                type="button"
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
           <button className="welcome-cta" onClick={() => setShowWelcome(false)}>
             <Sparkles size={19} />
             Lets go
@@ -1620,54 +1795,16 @@ function App() {
             <p className="eyebrow">Choose your track</p>
             <h2>What are we training for?</h2>
           </div>
-          <div className="track-search">
-            <input
-              type="search"
-              placeholder="Search paths..."
-              value={trackQuery}
-              onChange={(event) => setTrackQuery(event.target.value)}
-              aria-label="Search paths"
-            />
-          </div>
-          <p className="eyebrow top-course-label">More top courses</p>
-          <div className="top-courses-grid">
-            {topCourseGrid.map((track, index) => (
-              <button
-                key={`grid-${track.id}-${index}`}
-                className={`track-card ${track.status === 'soon' ? 'locked' : ''}`}
-                style={{ '--track': track.accent } as React.CSSProperties}
-                onClick={() => {
-                  if (track.status === 'playable') {
-                    setSelectedTrack(track.id)
-                    setIndex(0)
-                    setSelected(null)
-                    setShowHint(false)
-                    setScreen('map')
-                  }
-                }}
-              >
-                <span className="track-icon">{track.icon}</span>
-                <span className="track-status">{track.status === 'playable' ? 'Start now' : 'Coming soon'}</span>
-                <strong>{track.title}</strong>
-                <span>{track.subtitle}</span>
-                <span className="skill-tags">
-                  {track.skills.map((skill) => (
-                    <small key={`${track.id}-${skill}`}>{skill}</small>
-                  ))}
-                </span>
-              </button>
-            ))}
-          </div>
           <div className="course-browser" aria-label="Browse all courses by discipline">
             <div className="course-browser-heading">
               <div>
                 <p className="eyebrow">By discipline</p>
-                <h3>Search all available courses</h3>
+                <h3>All available courses</h3>
               </div>
-              <span>{filteredTracks.length} available</span>
+              <span>{visibleTracks.length} available</span>
             </div>
             <div className="discipline-tabs" role="tablist" aria-label="Filter courses by discipline">
-              {disciplines.map((discipline) => (
+              {ageDisciplines.map((discipline) => (
                 <button
                   key={discipline}
                   className={selectedDiscipline === discipline ? 'active' : ''}
@@ -1679,7 +1816,7 @@ function App() {
               ))}
             </div>
             <div className="all-courses-grid">
-              {filteredTracks.map((track) => (
+              {visibleTracks.map((track) => (
                 <button
                   key={`browse-${track.id}`}
                   className={`track-card compact ${track.status === 'soon' ? 'locked' : ''}`}
@@ -1706,8 +1843,8 @@ function App() {
                 </button>
               ))}
             </div>
-            {!filteredTracks.length && (
-              <p className="no-course">No matching path yet. Try another discipline or search.</p>
+            {!visibleTracks.length && (
+              <p className="no-course">No matching path in this age stage yet. Try another discipline.</p>
             )}
           </div>
           <div className="track-suggestion">
