@@ -1595,7 +1595,7 @@ function App() {
               <Cuttlefish mood="neutral" />
               <div>
                 <p className="eyebrow">Floe</p>
-                <h1>Lets grow with Floe</h1>
+                <h1>Grow with Floe</h1>
                 <p className="landing-subtitle">Learn the thing with Floe Cuttlefish.</p>
               </div>
             </div>
