@@ -890,6 +890,19 @@ const tracks: Track[] = [
 
 const disciplines = ['All', ...Array.from(new Set(tracks.map((track) => track.discipline)))]
 
+const welcomeCharacters = [
+  '/assets/welcome/welcome-cuttlefish-rainbow.png',
+  '/assets/welcome/welcome-cuttlefish-sensei.png',
+  '/assets/welcome/welcome-cuttlefish-socrates.png',
+]
+
+function loadWelcomeCharacter() {
+  const saved = window.localStorage.getItem('floe-welcome-character')
+  const nextIndex = saved ? (Number(saved) + 1) % welcomeCharacters.length : 0
+  window.localStorage.setItem('floe-welcome-character', String(nextIndex))
+  return welcomeCharacters[nextIndex]
+}
+
 const quantReferenceGuide = '/assets/reference-guides/quant-finance-interviews.pdf'
 const showLocalReferenceGuide = import.meta.env.DEV
 
@@ -1394,6 +1407,8 @@ function App() {
   const [progress, setProgress] = useState(loadProgress)
   const [mode, setMode] = useState<'daily' | 'practice' | 'doom' | 'podcast'>('daily')
   const [selectedTrack, setSelectedTrack] = useState<string | null>(null)
+  const [showWelcome, setShowWelcome] = useState(true)
+  const [welcomeCharacter] = useState(loadWelcomeCharacter)
   const [trackQuery, setTrackQuery] = useState('')
   const [selectedDiscipline, setSelectedDiscipline] = useState('All')
   const [screen, setScreen] = useState<'map' | 'lesson'>('map')
@@ -1536,6 +1551,30 @@ function App() {
 
   const mood = selected ? (isCorrect ? 'win' : 'oops') : showHint ? 'thinking' : 'neutral'
   const dailyQuote = dailyQuotes[0]
+
+  if (showWelcome) {
+    return (
+      <main>
+        <section className="welcome-page" aria-label="Welcome to Floe Cuttlefish">
+          <div className="welcome-copy">
+            <p className="eyebrow">Floe</p>
+            <h1>Learn anything with Floe Cuttlefish</h1>
+            <p>
+              Pick a thing, wobble bravely into it, and let the little reef of questions become a
+              route.
+            </p>
+          </div>
+          <div className="welcome-art-wrap">
+            <img className="welcome-art" src={welcomeCharacter} alt="Floe Cuttlefish character" />
+          </div>
+          <button className="welcome-cta" onClick={() => setShowWelcome(false)}>
+            <Sparkles size={19} />
+            Lets go
+          </button>
+        </section>
+      </main>
+    )
+  }
 
   if (!selectedTrack) {
     return (
