@@ -52,6 +52,7 @@ type Track = {
   subtitle: string
   status: 'playable' | 'soon'
   accent: string
+  discipline: string
   icon: ReactNode
   skills: string[]
 }
@@ -781,6 +782,7 @@ const tracks: Track[] = [
     subtitle: 'Probability, game theory, expected value, statistics, and brainteaser stamina.',
     status: 'playable',
     accent: '#1f7a62',
+    discipline: 'Finance',
     icon: <LineChart size={24} />,
     skills: ['Bayes', 'EV', 'Backward induction'],
   },
@@ -790,6 +792,7 @@ const tracks: Track[] = [
     subtitle: 'Equity research math, valuation, accounting basics, and analyst judgment.',
     status: 'playable',
     accent: '#236f9f',
+    discipline: 'Finance',
     icon: <BookOpen size={24} />,
     skills: ['EPS', 'P/E', 'Forecasts'],
   },
@@ -799,6 +802,7 @@ const tracks: Track[] = [
     subtitle: 'Triage, diagnostic reasoning, evidence basics, and patient-safety thinking.',
     status: 'playable',
     accent: '#2f8f7a',
+    discipline: 'Healthcare',
     icon: <Heart size={24} />,
     skills: ['Triage', 'Evidence', 'Safety'],
   },
@@ -808,6 +812,7 @@ const tracks: Track[] = [
     subtitle: 'Model intuition, metrics, SQL thinking, experiments, and interview storytelling.',
     status: 'playable',
     accent: '#5d65c9',
+    discipline: 'Technology',
     icon: <FlaskConical size={24} />,
     skills: ['Metrics', 'Models', 'A/B tests'],
   },
@@ -817,6 +822,7 @@ const tracks: Track[] = [
     subtitle: 'Coding patterns, system design, debugging, architecture, and tradeoff language.',
     status: 'playable',
     accent: '#b45c36',
+    discipline: 'Technology',
     icon: <Code2 size={24} />,
     skills: ['DSA', 'Systems', 'Debugging'],
   },
@@ -826,6 +832,7 @@ const tracks: Track[] = [
     subtitle: 'Paper reading, experimental design, causal reasoning, and technical communication.',
     status: 'playable',
     accent: '#9561b8',
+    discipline: 'Research',
     icon: <Microscope size={24} />,
     skills: ['Papers', 'Causality', 'Methods'],
   },
@@ -835,6 +842,7 @@ const tracks: Track[] = [
     subtitle: 'Submission strategy, claims review, change control, and inspection readiness.',
     status: 'playable',
     accent: '#4c7f9f',
+    discipline: 'Healthcare',
     icon: <ShieldQuestion size={24} />,
     skills: ['Pathways', 'Claims', 'Audits'],
   },
@@ -844,6 +852,7 @@ const tracks: Track[] = [
     subtitle: 'Consent, protocol discipline, source data, and participant safety.',
     status: 'playable',
     accent: '#b15d7a',
+    discipline: 'Healthcare',
     icon: <Heart size={24} />,
     skills: ['Consent', 'Protocol', 'Safety'],
   },
@@ -853,6 +862,7 @@ const tracks: Track[] = [
     subtitle: 'Forecasting, inventory buffers, bottlenecks, and operational tradeoffs.',
     status: 'playable',
     accent: '#9a6a2f',
+    discipline: 'Operations',
     icon: <Target size={24} />,
     skills: ['Forecasts', 'Inventory', 'Flow'],
   },
@@ -862,6 +872,7 @@ const tracks: Track[] = [
     subtitle: 'Discovery, objections, ROI stories, pilots, and technical buyer trust.',
     status: 'playable',
     accent: '#a05f8f',
+    discipline: 'Commercial',
     icon: <Calculator size={24} />,
     skills: ['Discovery', 'ROI', 'Pilots'],
   },
@@ -871,10 +882,13 @@ const tracks: Track[] = [
     subtitle: 'Interview craft, usability testing, synthesis, and stakeholder influence.',
     status: 'playable',
     accent: '#497d5f',
+    discipline: 'Design',
     icon: <Brain size={24} />,
     skills: ['Interviews', 'Usability', 'Synthesis'],
   },
 ]
+
+const disciplines = ['All', ...Array.from(new Set(tracks.map((track) => track.discipline)))]
 
 const quantReferenceGuide = '/assets/reference-guides/quant-finance-interviews.pdf'
 const showLocalReferenceGuide = import.meta.env.DEV
@@ -1381,6 +1395,7 @@ function App() {
   const [mode, setMode] = useState<'daily' | 'practice' | 'doom' | 'podcast'>('daily')
   const [selectedTrack, setSelectedTrack] = useState<string | null>(null)
   const [trackQuery, setTrackQuery] = useState('')
+  const [selectedDiscipline, setSelectedDiscipline] = useState('All')
   const [screen, setScreen] = useState<'map' | 'lesson'>('map')
   const [index, setIndex] = useState(0)
   const [selected, setSelected] = useState<string | null>(null)
@@ -1414,11 +1429,12 @@ function App() {
   const currentEnergy = progress.energy ?? 5
   const currentXp = progress.xp ?? 0
   const filteredTracks = tracks.filter((track) => {
+    if (selectedDiscipline !== 'All' && track.discipline !== selectedDiscipline) return false
     if (!trackQuery.trim()) return true
     const haystack = `${track.title} ${track.subtitle} ${track.skills.join(' ')}`.toLowerCase()
     return haystack.includes(trackQuery.trim().toLowerCase())
   })
-  const topCourseGrid = (filteredTracks.length ? filteredTracks : tracks).slice(0, 4)
+  const topCourseGrid = tracks.slice(0, 4)
   const todayMapLocations = useMemo(
     () =>
       mapScenery.map((place) => {
@@ -1591,9 +1607,58 @@ function App() {
               </button>
             ))}
           </div>
-          {!topCourseGrid.length && (
-            <p className="no-course">No matching path yet. Try a different search.</p>
-          )}
+          <div className="course-browser" aria-label="Browse all courses by discipline">
+            <div className="course-browser-heading">
+              <div>
+                <p className="eyebrow">By discipline</p>
+                <h3>Search all available courses</h3>
+              </div>
+              <span>{filteredTracks.length} available</span>
+            </div>
+            <div className="discipline-tabs" role="tablist" aria-label="Filter courses by discipline">
+              {disciplines.map((discipline) => (
+                <button
+                  key={discipline}
+                  className={selectedDiscipline === discipline ? 'active' : ''}
+                  onClick={() => setSelectedDiscipline(discipline)}
+                  type="button"
+                >
+                  {discipline}
+                </button>
+              ))}
+            </div>
+            <div className="all-courses-grid">
+              {filteredTracks.map((track) => (
+                <button
+                  key={`browse-${track.id}`}
+                  className={`track-card compact ${track.status === 'soon' ? 'locked' : ''}`}
+                  style={{ '--track': track.accent } as React.CSSProperties}
+                  onClick={() => {
+                    if (track.status === 'playable') {
+                      setSelectedTrack(track.id)
+                      setIndex(0)
+                      setSelected(null)
+                      setShowHint(false)
+                      setScreen('map')
+                    }
+                  }}
+                >
+                  <span className="track-icon">{track.icon}</span>
+                  <span className="track-status">{track.discipline}</span>
+                  <strong>{track.title}</strong>
+                  <span>{track.subtitle}</span>
+                  <span className="skill-tags">
+                    {track.skills.map((skill) => (
+                      <small key={`browse-${track.id}-${skill}`}>{skill}</small>
+                    ))}
+                  </span>
+                </button>
+              ))}
+            </div>
+            {!filteredTracks.length && (
+              <p className="no-course">No matching path yet. Try another discipline or search.</p>
+            )}
+          </div>
           <div className="track-suggestion">
             <p className="eyebrow">Missing something?</p>
             <p>Don&apos;t see the course you want? Make a suggestion and we&apos;ll see if we can add it.</p>

@@ -171,6 +171,73 @@ h1 {
   gap: 12px;
 }
 
+.course-browser {
+  margin-top: 18px;
+  padding: 14px 16px 16px;
+  border: 1px solid #d8e7df;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.course-browser-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.course-browser-heading h3 {
+  margin: 2px 0 0;
+  color: #14251f;
+  font-size: 19px;
+}
+
+.course-browser-heading span {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: #e8f4ef;
+  color: #315147;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.discipline-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.discipline-tabs button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #cfe0d7;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.74);
+  color: #3f5a51;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.discipline-tabs button.active {
+  border-color: #3b7eac;
+  background: #ddecf7;
+  color: #23557a;
+}
+
+.all-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
 .no-course {
   color: #415750;
   font-size: 15px;
@@ -229,6 +296,26 @@ h1 {
 .track-card:hover {
   transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--track) 52%, white);
+}
+
+.track-card.compact {
+  min-height: 212px;
+  padding: 14px;
+  box-shadow: 0 10px 28px rgba(37, 62, 55, 0.08);
+}
+
+.track-card.compact .track-icon {
+  width: 38px;
+  height: 38px;
+}
+
+.track-card.compact strong {
+  max-width: 170px;
+  font-size: 17px;
+}
+
+.track-card.compact > span:not(.track-icon):not(.track-status):not(.skill-tags) {
+  font-size: 13px;
 }
 
 .track-card.locked {
@@ -1055,6 +1142,14 @@ button {
     grid-template-columns: 1fr 1fr;
   }
 
+  .all-courses-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .course-browser-heading {
+    flex-direction: column;
+  }
+
   .dashboard,
   .lesson-path {
     grid-template-columns: 1fr;
@@ -1149,6 +1244,10 @@ button {
   }
 
   .top-courses-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .all-courses-grid {
     grid-template-columns: 1fr;
   }
 
