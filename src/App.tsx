@@ -788,7 +788,7 @@ const tracks: Track[] = [
   },
   {
     id: 'series86',
-    title: 'Series 86 Interview Prep',
+    title: 'Series 86 Exam Prep',
     subtitle: 'Equity research math, valuation, accounting basics, and analyst judgment.',
     status: 'playable',
     accent: '#236f9f',
@@ -798,7 +798,7 @@ const tracks: Track[] = [
   },
   {
     id: 'medical',
-    title: 'Medical Interview Prep',
+    title: 'Medical Reasoning',
     subtitle: 'Triage, diagnostic reasoning, evidence basics, and patient-safety thinking.',
     status: 'playable',
     accent: '#2f8f7a',
@@ -828,7 +828,7 @@ const tracks: Track[] = [
   },
   {
     id: 'research',
-    title: 'Research Scientist Interview Prep',
+    title: 'Research Scientist',
     subtitle: 'Paper reading, experimental design, causal reasoning, and technical communication.',
     status: 'playable',
     accent: '#9561b8',
@@ -838,7 +838,7 @@ const tracks: Track[] = [
   },
   {
     id: 'regulatory',
-    title: 'Regulatory Affairs Interview Prep',
+    title: 'Regulatory Affairs',
     subtitle: 'Submission strategy, claims review, change control, and inspection readiness.',
     status: 'playable',
     accent: '#4c7f9f',
@@ -848,7 +848,7 @@ const tracks: Track[] = [
   },
   {
     id: 'clinicalResearch',
-    title: 'Clinical Research Coordinator Interview Prep',
+    title: 'Clinical Research Coordinator',
     subtitle: 'Consent, protocol discipline, source data, and participant safety.',
     status: 'playable',
     accent: '#b15d7a',
@@ -858,7 +858,7 @@ const tracks: Track[] = [
   },
   {
     id: 'supplyChain',
-    title: 'Supply Chain Analyst Interview Prep',
+    title: 'Supply Chain Analyst',
     subtitle: 'Forecasting, inventory buffers, bottlenecks, and operational tradeoffs.',
     status: 'playable',
     accent: '#9a6a2f',
