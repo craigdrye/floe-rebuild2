@@ -657,6 +657,7 @@ const tracks: Track[] = [
 ]
 
 const quantReferenceGuide = '/assets/reference-guides/quant-finance-interviews.pdf'
+const showLocalReferenceGuide = import.meta.env.DEV
 
 const mapScenery = ['Dock', 'Swamp', 'Rain desk', 'Lagoon'] as const
 
@@ -1318,7 +1319,7 @@ function App() {
             <Compass size={16} />
             Tracks
           </button>
-          {selectedTrack === 'quant' && (
+          {selectedTrack === 'quant' && showLocalReferenceGuide && (
             <a className="track-back" href={quantReferenceGuide} target="_blank" rel="noreferrer">
               <BookOpen size={16} />
               Reference guide
