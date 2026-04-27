@@ -788,7 +788,7 @@ const tracks: Track[] = [
   },
   {
     id: 'series86',
-    title: 'Series 86',
+    title: 'Series 86 Interview Prep',
     subtitle: 'Equity research math, valuation, accounting basics, and analyst judgment.',
     status: 'playable',
     accent: '#236f9f',
@@ -798,7 +798,7 @@ const tracks: Track[] = [
   },
   {
     id: 'medical',
-    title: 'Medical Reasoning',
+    title: 'Medical Interview Prep',
     subtitle: 'Triage, diagnostic reasoning, evidence basics, and patient-safety thinking.',
     status: 'playable',
     accent: '#2f8f7a',
@@ -808,7 +808,7 @@ const tracks: Track[] = [
   },
   {
     id: 'ml',
-    title: 'Data Science / ML',
+    title: 'Data Science / ML Interview Prep',
     subtitle: 'Model intuition, metrics, SQL thinking, experiments, and interview storytelling.',
     status: 'playable',
     accent: '#5d65c9',
@@ -818,7 +818,7 @@ const tracks: Track[] = [
   },
   {
     id: 'software',
-    title: 'Software Engineering',
+    title: 'Software Engineering Interview Prep',
     subtitle: 'Coding patterns, system design, debugging, architecture, and tradeoff language.',
     status: 'playable',
     accent: '#b45c36',
@@ -828,7 +828,7 @@ const tracks: Track[] = [
   },
   {
     id: 'research',
-    title: 'Research Scientist',
+    title: 'Research Scientist Interview Prep',
     subtitle: 'Paper reading, experimental design, causal reasoning, and technical communication.',
     status: 'playable',
     accent: '#9561b8',
@@ -838,7 +838,7 @@ const tracks: Track[] = [
   },
   {
     id: 'regulatory',
-    title: 'Regulatory Affairs',
+    title: 'Regulatory Affairs Interview Prep',
     subtitle: 'Submission strategy, claims review, change control, and inspection readiness.',
     status: 'playable',
     accent: '#4c7f9f',
@@ -848,7 +848,7 @@ const tracks: Track[] = [
   },
   {
     id: 'clinicalResearch',
-    title: 'Clinical Research Coordinator',
+    title: 'Clinical Research Coordinator Interview Prep',
     subtitle: 'Consent, protocol discipline, source data, and participant safety.',
     status: 'playable',
     accent: '#b15d7a',
@@ -858,7 +858,7 @@ const tracks: Track[] = [
   },
   {
     id: 'supplyChain',
-    title: 'Supply Chain Analyst',
+    title: 'Supply Chain Analyst Interview Prep',
     subtitle: 'Forecasting, inventory buffers, bottlenecks, and operational tradeoffs.',
     status: 'playable',
     accent: '#9a6a2f',
@@ -868,7 +868,7 @@ const tracks: Track[] = [
   },
   {
     id: 'technicalSales',
-    title: 'Technical Sales Engineer',
+    title: 'Technical Sales Engineer Interview Prep',
     subtitle: 'Discovery, objections, ROI stories, pilots, and technical buyer trust.',
     status: 'playable',
     accent: '#a05f8f',
@@ -878,7 +878,7 @@ const tracks: Track[] = [
   },
   {
     id: 'uxResearch',
-    title: 'UX Researcher',
+    title: 'UX Researcher Interview Prep',
     subtitle: 'Interview craft, usability testing, synthesis, and stakeholder influence.',
     status: 'playable',
     accent: '#497d5f',
