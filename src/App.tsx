@@ -39,6 +39,11 @@ type Topic =
   | 'Research'
   | 'Medical'
   | 'Series 86'
+  | 'Regulatory'
+  | 'Clinical Research'
+  | 'Supply Chain'
+  | 'Technical Sales'
+  | 'UX Research'
 type QuestionKind = 'quick' | 'deep'
 
 type Track = {
@@ -560,6 +565,176 @@ const courseTestQuestions: Record<string, Question[]> = {
         ['Share count times dividend yield', 'That relates to equity distributions, not revenue.', 'Revenue comes from sales activity.'],
       ]),
   ],
+  regulatory: [
+    makeSimpleQuestion(7001, 'Regulatory', 'Submission Dock', 'Regulatory strategy',
+      'A startup wants to launch a new medical device in the US. The product is similar to an existing legally marketed device, but not identical. What is the best first regulatory question?',
+      'Whether there is a suitable predicate device and what pathway the differences imply',
+      [
+        ['How quickly marketing can write claims', 'Claims matter, but pathway and predicate logic come first.', 'Start with intended use, technological differences, and pathway risk.'],
+        ['Whether the device looks expensive enough for premium pricing', 'Pricing is commercial strategy, not regulatory classification.', 'Regulatory work starts with safety, effectiveness, and pathway.'],
+        ['Whether competitors have attractive websites', 'Competitor materials may inform claims, but they do not establish clearance strategy.', 'Anchor the plan in FDA pathway requirements.'],
+      ]),
+    makeSimpleQuestion(7002, 'Regulatory', 'Claims Reef', 'Labeling boundaries',
+      'A product team wants to add a stronger claim to the website because early users like the product. What should regulatory affairs do first?',
+      'Check whether the claim is supported by evidence and consistent with the cleared or approved intended use',
+      [
+        ['Approve it because users said it worked', 'Anecdotes are not enough for regulated claims.', 'Claims need evidence and must stay inside the authorized use.'],
+        ['Block every marketing claim automatically', 'Regulatory should guide compliant communication, not freeze the business by default.', 'The right question is what can be supported.'],
+        ['Ask sales to decide because they know customers', 'Sales input is useful, but regulatory claims need evidence and compliance review.', 'Separate customer language from allowed promotional claims.'],
+      ]),
+    makeSimpleQuestion(7003, 'Regulatory', 'Change Control Cove', 'Design change',
+      'After launch, engineering changes a material used in a device component. What is the safest regulatory instinct?',
+      'Assess whether the change could affect safety, effectiveness, performance, or regulatory filings before release',
+      [
+        ['Ship it if the part still fits', 'Physical fit is not the only risk.', 'Evaluate impact on safety, performance, biocompatibility, and documentation.'],
+        ['Assume every change needs a new approval', 'Some changes do not trigger a new submission, but they still need documented assessment.', 'Use a structured change-control decision.'],
+        ['Only tell regulatory after launch', 'That creates avoidable compliance risk.', 'Regulatory review belongs before implementation.'],
+      ]),
+    makeSimpleQuestion(7004, 'Regulatory', 'Audit Lagoon', 'Inspection readiness',
+      'An auditor asks why a requirement changed six months ago. What evidence should a well-run team be able to show?',
+      'A traceable record explaining the change, review, approval, and impact assessment',
+      [
+        ['A verbal explanation from the engineer who remembers it', 'Memory is fragile and not inspection-ready.', 'Audits depend on documented traceability.'],
+        ['Only the newest version of the document', 'The current state matters, but the history and rationale matter too.', 'Keep change history and approvals visible.'],
+        ['A promise that the product still works', 'Assertions are weaker than records.', 'Show controlled evidence, not vibes in a lab coat.'],
+      ]),
+  ],
+  clinicalResearch: [
+    makeSimpleQuestion(8001, 'Clinical Research', 'Consent Dock', 'Informed consent',
+      'A participant signs a consent form, then asks a basic question that shows they did not understand the study risks. What should a clinical research coordinator do?',
+      'Pause and re-explain the study in understandable language before proceeding',
+      [
+        ['Continue because the form is signed', 'A signature alone does not prove informed consent.', 'Consent is a process, not a paper trophy.'],
+        ['Tell them to ask the sponsor later', 'The site team must support understanding before participation.', 'Address comprehension before study procedures.'],
+        ['Remove them from the study immediately', 'Confusion calls for clarification first unless they choose not to continue.', 'Protect autonomy by making the decision informed.'],
+      ]),
+    makeSimpleQuestion(8002, 'Clinical Research', 'Protocol Reef', 'Protocol deviation',
+      'A required study visit happens outside the allowed visit window. What is the best response?',
+      'Document the deviation, assess participant impact, and follow reporting requirements',
+      [
+        ['Hide it because the visit still happened', 'Hiding deviations creates serious quality and compliance risk.', 'Document and assess transparently.'],
+        ['Withdraw the participant automatically', 'Not every deviation requires withdrawal.', 'Follow the protocol, PI judgment, and reporting rules.'],
+        ['Change the source record to fit the window', 'Altering records is not acceptable.', 'Records should reflect what actually happened.'],
+      ]),
+    makeSimpleQuestion(8003, 'Clinical Research', 'Source Data Swamp', 'Source documentation',
+      'Why does source documentation matter in a clinical trial?',
+      'It provides the original evidence that study data are accurate and verifiable',
+      [
+        ['It is mainly decorative paperwork', 'Source records are central to data integrity.', 'If it is not documented, it is hard to verify.'],
+        ['It replaces the case report form', 'CRFs summarize/transmit data; source supports verification.', 'Understand the chain from source to entered data.'],
+        ['It is only needed after a study fails', 'Source documentation is routine quality infrastructure.', 'Build inspection readiness from day one.'],
+      ]),
+    makeSimpleQuestion(8004, 'Clinical Research', 'Safety Lagoon', 'Adverse event handling',
+      'A participant reports a new serious symptom during a trial. What should the coordinator prioritize?',
+      'Ensure clinical escalation and capture/report the event according to protocol and regulations',
+      [
+        ['Wait until the next scheduled visit', 'Serious symptoms may need immediate attention.', 'Participant safety comes first.'],
+        ['Decide alone whether it was caused by the drug', 'Causality assessment is not solely the coordinator’s call.', 'Escalate to the investigator and follow reporting workflow.'],
+        ['Ignore it if it seems unrelated', 'Unrelated events may still require documentation.', 'Capture first, assess through the proper process.'],
+      ]),
+  ],
+  supplyChain: [
+    makeSimpleQuestion(9001, 'Supply Chain', 'Forecast Dock', 'Forecast bias',
+      'A demand forecast is consistently below actual demand for eight weeks. What problem should you suspect?',
+      'Forecast bias, because the errors lean in one direction instead of canceling out',
+      [
+        ['Random noise only', 'Random errors should not consistently miss in the same direction.', 'Look for systematic bias when misses have a pattern.'],
+        ['Perfect safety stock policy', 'Stock policy does not explain a persistent forecast miss.', 'Separate forecast accuracy from inventory buffers.'],
+        ['A lower lead time', 'Lead time affects replenishment timing, not the definition of forecast bias.', 'Name the pattern in the forecast errors.'],
+      ]),
+    makeSimpleQuestion(9002, 'Supply Chain', 'Inventory Reef', 'Safety stock',
+      'A supplier becomes less reliable and lead-time variability increases. What usually happens to required safety stock?',
+      'It increases, because uncertainty during replenishment is higher',
+      [
+        ['It decreases because the supplier is slower', 'More uncertainty generally requires more buffer, not less.', 'Safety stock protects against variability.'],
+        ['It becomes zero', 'Unreliable supply makes zero buffer riskier.', 'Match buffers to variability and service targets.'],
+        ['It only depends on package color', 'Package color is not an inventory driver unless it changes demand or handling.', 'Focus on demand, lead time, service level, and variability.'],
+      ]),
+    makeSimpleQuestion(9003, 'Supply Chain', 'Bottleneck Swamp', 'Constraint thinking',
+      'A factory has five steps. Four steps can process 100 units/hour, but one step processes 60 units/hour. What is the system bottleneck?',
+      'The 60 units/hour step',
+      [
+        ['The first step, always', 'The bottleneck is the limiting capacity, not automatically the first station.', 'Find the narrowest throughput point.'],
+        ['All steps equally', 'Capacity is not equal here.', 'The slowest effective step constrains output.'],
+        ['The warehouse after production', 'The stated production constraint is inside the process.', 'Use the data given before inventing a new constraint.'],
+      ]),
+    makeSimpleQuestion(9004, 'Supply Chain', 'Expedite Lagoon', 'Expediting tradeoff',
+      'A customer order is late, and a manager wants to expedite it by interrupting the current production schedule. What tradeoff should you consider?',
+      'Helping one urgent order may delay other orders and reduce overall schedule stability',
+      [
+        ['Expediting has no downside', 'Rush changes often create knock-on delays.', 'Consider system-wide impact, not one order in isolation.'],
+        ['Late orders should always be canceled', 'Cancellation is a commercial decision, not the default operational fix.', 'Evaluate options and consequences.'],
+        ['Only accounting should decide', 'Costs matter, but operations needs to assess capacity and schedule effects.', 'Use cross-functional judgment.'],
+      ]),
+  ],
+  technicalSales: [
+    makeSimpleQuestion(10001, 'Technical Sales', 'Discovery Dock', 'Discovery call',
+      'A prospect asks for a product demo immediately, but you do not yet know their problem. What is the strongest next move?',
+      'Ask discovery questions to understand pain, use case, success criteria, and stakeholders before tailoring the demo',
+      [
+        ['Show every feature in the product', 'Feature tours are easy to forget and hard to connect to value.', 'Demo around the customer’s problem.'],
+        ['Quote the highest price first', 'Pricing without context can derail qualification.', 'Understand value and fit before commercial detail.'],
+        ['Avoid technical questions entirely', 'Technical sales requires enough technical depth to qualify and guide fit.', 'Balance discovery with credible technical conversation.'],
+      ]),
+    makeSimpleQuestion(10002, 'Technical Sales', 'Objection Reef', 'Security objection',
+      'A technical buyer says, “We cannot use this unless it meets our security requirements.” What should you do?',
+      'Clarify the specific requirements and map them to documented controls or gaps',
+      [
+        ['Say “we are secure” and move on', 'Generic reassurance does not satisfy technical risk review.', 'Use evidence: docs, certifications, architecture, and known gaps.'],
+        ['Ignore the buyer and talk only to finance', 'Security can block a deal even when budget exists.', 'Treat technical blockers as real buying criteria.'],
+        ['Promise any feature they ask for', 'Overpromising damages trust and delivery.', 'Clarify, verify, then commit carefully.'],
+      ]),
+    makeSimpleQuestion(10003, 'Technical Sales', 'Value Cove', 'ROI story',
+      'A customer likes the product but asks why it is worth the cost. What makes the best ROI answer?',
+      'Tie the product to measurable business impact such as time saved, risk reduced, or revenue gained',
+      [
+        ['List internal engineering details only', 'Technical detail helps, but ROI needs customer value.', 'Translate features into outcomes.'],
+        ['Say competitors cost more', 'Competitive pricing can help, but value should stand on its own.', 'Anchor the answer in the customer’s economics.'],
+        ['Offer a random discount immediately', 'Discounting before value is established weakens the deal.', 'Build the value case first.'],
+      ]),
+    makeSimpleQuestion(10004, 'Technical Sales', 'Pilot Lagoon', 'Pilot success criteria',
+      'A prospect agrees to a pilot. What should you define before it starts?',
+      'Clear success criteria, timeline, owners, data needed, and decision process',
+      [
+        ['Only the kickoff meeting time', 'A kickoff is not enough to make a pilot evaluable.', 'Define what success means and who decides.'],
+        ['A vague hope that users like it', 'Vague pilots drift and are hard to close.', 'Make the evaluation concrete.'],
+        ['The renewal discount', 'Renewal terms are premature if the pilot value is undefined.', 'First set up a fair test.'],
+      ]),
+  ],
+  uxResearch: [
+    makeSimpleQuestion(11001, 'UX Research', 'Interview Dock', 'Leading questions',
+      'In a user interview, which question is least biased?',
+      '“Can you walk me through the last time you tried to do this?”',
+      [
+        ['“You found this easy, right?”', 'This pushes the participant toward agreement.', 'Ask for behavior and stories, not approval.'],
+        ['“Would you love this feature?”', 'Hypothetical enthusiasm is weak evidence.', 'Probe actual past behavior and needs.'],
+        ['“Why is our design better?”', 'This assumes the design is better.', 'Do not bake the answer into the question.'],
+      ]),
+    makeSimpleQuestion(11002, 'UX Research', 'Usability Reef', 'Think-aloud testing',
+      'During a usability test, a participant struggles with a task. What should the researcher usually do first?',
+      'Observe and ask neutral prompts before rescuing them',
+      [
+        ['Immediately explain the interface', 'Rescuing too early hides the usability problem.', 'Let the struggle reveal where the design fails.'],
+        ['Tell them they are wrong', 'The participant is not the one being tested; the design is.', 'Keep the session psychologically safe.'],
+        ['End the study', 'A struggle is useful data unless the participant is distressed or blocked beyond recovery.', 'Probe neutrally and learn.'],
+      ]),
+    makeSimpleQuestion(11003, 'UX Research', 'Synthesis Swamp', 'Theme building',
+      'After eight interviews, three users mention the same workaround. What is the best interpretation?',
+      'It may be an emerging pattern worth investigating, but not automatic proof for all users',
+      [
+        ['It proves every user has the issue', 'Qualitative samples are not usually population estimates.', 'Treat repeated signals as directional evidence.'],
+        ['Ignore it because only three people said it', 'Repeated workarounds can reveal important unmet needs.', 'Look for patterns and triangulate.'],
+        ['Ship the first solution you think of', 'Insights still need prioritization and design exploration.', 'Move from evidence to hypotheses, not instant certainty.'],
+      ]),
+    makeSimpleQuestion(11004, 'UX Research', 'Stakeholder Lagoon', 'Research pushback',
+      'A stakeholder says, “We already know what users want.” What is a productive research response?',
+      'Turn the assumption into a testable question and propose a small study to reduce risk',
+      [
+        ['Tell them they are definitely wrong', 'That creates defensiveness and does not advance evidence.', 'Convert certainty into a testable assumption.'],
+        ['Cancel research forever', 'Confidence is not the same as evidence.', 'Use lightweight research when risk or uncertainty remains.'],
+        ['Only ask users if they like the stakeholder’s idea', 'Preference questions can be shallow and biased.', 'Study behavior, context, and decision criteria.'],
+      ]),
+  ],
 }
 
 const roles: Record<Role, { name: string; title: string; line: string; icon: ReactNode }> = {
@@ -653,6 +828,51 @@ const tracks: Track[] = [
     accent: '#9561b8',
     icon: <Microscope size={24} />,
     skills: ['Papers', 'Causality', 'Methods'],
+  },
+  {
+    id: 'regulatory',
+    title: 'Regulatory Affairs',
+    subtitle: 'Submission strategy, claims review, change control, and inspection readiness.',
+    status: 'playable',
+    accent: '#4c7f9f',
+    icon: <ShieldQuestion size={24} />,
+    skills: ['Pathways', 'Claims', 'Audits'],
+  },
+  {
+    id: 'clinicalResearch',
+    title: 'Clinical Research Coordinator',
+    subtitle: 'Consent, protocol discipline, source data, and participant safety.',
+    status: 'playable',
+    accent: '#b15d7a',
+    icon: <Heart size={24} />,
+    skills: ['Consent', 'Protocol', 'Safety'],
+  },
+  {
+    id: 'supplyChain',
+    title: 'Supply Chain Analyst',
+    subtitle: 'Forecasting, inventory buffers, bottlenecks, and operational tradeoffs.',
+    status: 'playable',
+    accent: '#9a6a2f',
+    icon: <Target size={24} />,
+    skills: ['Forecasts', 'Inventory', 'Flow'],
+  },
+  {
+    id: 'technicalSales',
+    title: 'Technical Sales Engineer',
+    subtitle: 'Discovery, objections, ROI stories, pilots, and technical buyer trust.',
+    status: 'playable',
+    accent: '#a05f8f',
+    icon: <Calculator size={24} />,
+    skills: ['Discovery', 'ROI', 'Pilots'],
+  },
+  {
+    id: 'uxResearch',
+    title: 'UX Researcher',
+    subtitle: 'Interview craft, usability testing, synthesis, and stakeholder influence.',
+    status: 'playable',
+    accent: '#497d5f',
+    icon: <Brain size={24} />,
+    skills: ['Interviews', 'Usability', 'Synthesis'],
   },
 ]
 
@@ -1058,6 +1278,16 @@ function rewordQuestion(base: Question, mode: number): Question {
       'Story version. Start with safety, then evidence. Identify the risk, the diagnostic idea, and what decision the information supports.',
     'Series 86':
       'Story version. Think like an equity research associate: connect the financial concept to the company driver, then compute the cleanest version.',
+    Regulatory:
+      'Story version. Think like the person protecting launch from avoidable compliance bruises: clarify the pathway, evidence, claim, or record before anyone sprints.',
+    'Clinical Research':
+      'Story version. Picture the trial site on a busy day. The answer should protect the participant, preserve the protocol, and leave a clean evidence trail.',
+    'Supply Chain':
+      'Story version. Follow the flow of goods like water through a reef. Find the constraint, the uncertainty, or the tradeoff that changes the whole system.',
+    'Technical Sales':
+      'Story version. You are the bridge between a buyer with a real problem and a product with limits. Earn trust by diagnosing before pitching.',
+    'UX Research':
+      'Story version. The user is not on trial; the design is. Ask what behavior reveals, what evidence supports, and what assumption needs testing.',
   }
 
   return {
