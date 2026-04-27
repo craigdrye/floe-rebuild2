@@ -593,7 +593,7 @@ const todayKey = new Date().toISOString().slice(0, 10)
 
 const dailyQuotes = [
   {
-    quote: 'Day by day, we trade confusion for momentum, drift with direction. For the thinkerers, the tinkeres. Lets do this!',
+    quote: 'Day by day, we trade confusion for momentum, drift with direction. For the thinkerers, the tinkerers. Lets do this!',
     author: 'Floe Cuttle',
     year: '2026',
   },
