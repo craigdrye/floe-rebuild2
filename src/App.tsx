@@ -1571,7 +1571,7 @@ function App() {
       <main>
         <section className="welcome-page" aria-label="Welcome to Floe Cuttlefish">
           <div className="welcome-copy">
-            <h1>Learn anything with Floe Cuttlefish</h1>
+            <h1>Learn the thing with Floe Cuttlefish</h1>
           </div>
           <div className="welcome-art-wrap">
             <img className="welcome-art" src={welcomeCharacter} alt="Floe Cuttlefish character" />
