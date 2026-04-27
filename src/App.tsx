@@ -896,11 +896,24 @@ const welcomeCharacters = [
   '/assets/welcome/welcome-cuttlefish-socrates.png',
 ]
 
+const welcomeLines = [
+  'Pick a thing, wobble bravely into it, and let the little reef of questions become a route.',
+  'Choose a strange new skill, paddle into the fog, and let each question put another plank under your feet.',
+  'Start with one slippery idea, give it a tiny helmet, and march it across the reef one answer at a time.',
+  'Find the thing that keeps tapping on the glass, then follow it until the scary bits become stepping stones.',
+  'Bring your confusion. We will teach it to swim, build it a dock, and eventually make it useful.',
+  'Pick a path, make a mess, learn the current, and let Floe turn the splashy bits into progress.',
+]
+
 function loadWelcomeCharacter() {
   const saved = window.localStorage.getItem('floe-welcome-character')
   const nextIndex = saved ? (Number(saved) + 1) % welcomeCharacters.length : 0
   window.localStorage.setItem('floe-welcome-character', String(nextIndex))
   return welcomeCharacters[nextIndex]
+}
+
+function loadWelcomeLine() {
+  return welcomeLines[Math.floor(Math.random() * welcomeLines.length)]
 }
 
 const quantReferenceGuide = '/assets/reference-guides/quant-finance-interviews.pdf'
@@ -1409,6 +1422,7 @@ function App() {
   const [selectedTrack, setSelectedTrack] = useState<string | null>(null)
   const [showWelcome, setShowWelcome] = useState(true)
   const [welcomeCharacter] = useState(loadWelcomeCharacter)
+  const [welcomeLine] = useState(loadWelcomeLine)
   const [trackQuery, setTrackQuery] = useState('')
   const [selectedDiscipline, setSelectedDiscipline] = useState('All')
   const [screen, setScreen] = useState<'map' | 'lesson'>('map')
@@ -1562,9 +1576,7 @@ function App() {
           <div className="welcome-art-wrap">
             <img className="welcome-art" src={welcomeCharacter} alt="Floe Cuttlefish character" />
           </div>
-          <p className="welcome-line">
-            Pick a thing, wobble bravely into it, and let the little reef of questions become a route.
-          </p>
+          <p className="welcome-line">{welcomeLine}</p>
           <button className="welcome-cta" onClick={() => setShowWelcome(false)}>
             <Sparkles size={19} />
             Lets go
