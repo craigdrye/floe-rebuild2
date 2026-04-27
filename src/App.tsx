@@ -1222,7 +1222,7 @@ function App() {
               <div>
                 <p className="eyebrow">Floe</p>
                 <h1>Lets grow with Floe</h1>
-                <p className="landing-subtitle">Learn the thing you always wanted with Floe Cuttlefish.</p>
+                <p className="landing-subtitle">Learn the thing with Floe Cuttlefish.</p>
               </div>
             </div>
             <figure className="daily-quote">
