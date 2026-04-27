@@ -140,6 +140,7 @@ h1 {
 
 .welcome-copy {
   width: min(720px, 100%);
+  transform: translateY(14px);
 }
 
 .welcome-copy h1 {
@@ -165,6 +166,7 @@ h1 {
   place-items: center;
   border-radius: 50%;
   background: transparent;
+  transform: translateY(-16px);
 }
 
 .welcome-art {
