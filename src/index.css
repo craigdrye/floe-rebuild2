@@ -1,0 +1,54 @@
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1e332c;
+  background: #f6fbf6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100svh;
+  margin: 0;
+  position: relative;
+  overflow-x: hidden;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)),
+    url('/assets/reef/reef-world-scroll.png') center 9vh / 100% auto no-repeat,
+    linear-gradient(180deg, #c2e0e5 0%, #c2e0e5 18%, #a8d6de 48%, #8fcfdd 100%);
+}
+
+body::before {
+  content: none;
+}
+
+body::after {
+  content: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(31, 122, 98, 0.32);
+  outline-offset: 2px;
+}
+
+#root {
+  min-height: 100svh;
+  position: relative;
+  z-index: 1;
+}
