@@ -29,6 +29,10 @@ body {
     linear-gradient(180deg, #c2e0e5 0%, #c2e0e5 18%, #a8d6de 48%, #8fcfdd 100%);
 }
 
+body.menu-mode {
+  background: linear-gradient(180deg, #c2e0e5 0%, #c2e0e5 18%, #a8d6de 48%, #8fcfdd 100%);
+}
+
 body::before {
   content: none;
 }
