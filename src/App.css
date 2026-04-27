@@ -63,6 +63,29 @@ h1 {
   padding: 28px 0 18px;
 }
 
+.landing-actions,
+.welcome-actions {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.page-home {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid #d8e7df;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #244238;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 850;
+  cursor: pointer;
+}
+
 .landing-copy {
   width: min(820px, 100%);
   position: relative;

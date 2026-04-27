@@ -13,6 +13,7 @@ import {
   Flame,
   GraduationCap,
   Heart,
+  House,
   LineChart,
   Map,
   Microscope,
@@ -932,6 +933,15 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  function goHome() {
+    setShowWelcome(true)
+    setSelectedTrack(null)
+    setScreen('map')
+    setSelected(null)
+    setShowHint(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   const mood = selected ? (isCorrect ? 'win' : 'oops') : showHint ? 'thinking' : 'neutral'
   const dailyQuote = dailyQuotes[0]
 
@@ -939,6 +949,12 @@ function App() {
     return (
       <main className="welcome-shell">
         <section className="welcome-page" aria-label="Welcome to Floe Cuttlefish">
+          <div className="welcome-actions">
+            <button className="page-home" onClick={goHome} type="button">
+              <House size={16} />
+              Home
+            </button>
+          </div>
           <div className="welcome-copy">
             <h1>Learn the thing with Floe</h1>
           </div>
@@ -962,20 +978,6 @@ function App() {
               </button>
             ))}
           </div>
-          <div className="welcome-progress-signup" aria-label="Track your progress">
-            <p className="welcome-progress-title">Track your progress</p>
-            <div className="welcome-progress-grid">
-              <label className="welcome-progress-field">
-                <span>Email</span>
-                <input type="email" placeholder="name@example.com" />
-              </label>
-              <div className="welcome-progress-or">or</div>
-              <label className="welcome-progress-field">
-                <span>Username</span>
-                <input type="text" placeholder="Anonymous username" />
-              </label>
-            </div>
-          </div>
           {selectedAge !== 'career' ? (
             <div className="age-detail-select" aria-label="Choose school year">
               {ageDetailOptions[selectedAge].map((option) => (
@@ -990,6 +992,20 @@ function App() {
               ))}
             </div>
           ) : null}
+          <div className="welcome-progress-signup" aria-label="Track your progress">
+            <p className="welcome-progress-title">Track your progress</p>
+            <div className="welcome-progress-grid">
+              <label className="welcome-progress-field">
+                <span>Email (optional)</span>
+                <input type="email" placeholder="name@example.com" />
+              </label>
+              <div className="welcome-progress-or">or</div>
+              <label className="welcome-progress-field">
+                <span>Username</span>
+                <input type="text" placeholder="Anonymous username" />
+              </label>
+            </div>
+          </div>
           <button className="welcome-cta" onClick={() => setShowWelcome(false)}>
             <Sparkles size={19} />
             Lets go
@@ -1003,6 +1019,12 @@ function App() {
     return (
       <main className="menu-shell">
         <section className="landing-hero">
+          <div className="landing-actions">
+            <button className="page-home" onClick={goHome} type="button">
+              <House size={16} />
+              Home
+            </button>
+          </div>
           <div className="landing-copy">
             <div className="brand landing-brand">
               <Cuttlefish mood="neutral" />
@@ -1110,6 +1132,10 @@ function App() {
             </div>
           </div>
           <div className="score-strip">
+            <button className="track-back" onClick={goHome}>
+              <House size={16} />
+              Home
+            </button>
             <button className="track-back" onClick={() => setSelectedTrack(null)}>
               <Compass size={16} />
               Tracks
@@ -1145,6 +1171,10 @@ function App() {
           </div>
         </div>
         <div className="score-strip">
+          <button className="track-back" onClick={goHome}>
+            <House size={16} />
+            Home
+          </button>
           <button className="track-back" onClick={() => setSelectedTrack(null)}>
             <Compass size={16} />
             Tracks
