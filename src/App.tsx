@@ -894,6 +894,8 @@ const welcomeCharacters = [
   '/assets/welcome/welcome-cuttlefish-rainbow.png',
   '/assets/welcome/welcome-cuttlefish-sensei.png',
   '/assets/welcome/welcome-cuttlefish-socrates.png',
+  '/assets/welcome/welcome-cuttlefish-drill.png',
+  '/assets/welcome/welcome-cuttlefish-explorer.png',
 ]
 
 const welcomeLines = [
