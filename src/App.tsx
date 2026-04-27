@@ -593,7 +593,7 @@ const todayKey = new Date().toISOString().slice(0, 10)
 
 const dailyQuotes = [
   {
-    quote: 'Day by day, we trade confusion for momentum, drift with direction. Lets do this!',
+    quote: 'Day by day, we trade confusion for momentum, drift with direction. For the thinkerers, the tinkeres. Lets do this!',
     author: 'Floe Cuttle',
     year: '2026',
   },
@@ -1222,7 +1222,7 @@ function App() {
               <div>
                 <p className="eyebrow">Floe</p>
                 <h1>Lets grow with Floe</h1>
-                <p className="landing-subtitle">Learn the thing you always wanted for Floe Cuttlefish.</p>
+                <p className="landing-subtitle">Learn the thing you always wanted with Floe Cuttlefish.</p>
               </div>
             </div>
             <figure className="daily-quote">
