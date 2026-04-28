@@ -13,7 +13,7 @@ export const ageOptions: { id: AgeGroup; label: string }[] = [
   { id: 'university', label: 'University' },
 ]
 
-export const ageDetailOptions: Record<Exclude<AgeGroup, 'career'>, Array<{ id: StageDetail; label: string }>> = {
+export const ageDetailOptions: Partial<Record<AgeGroup, Array<{ id: StageDetail; label: string }>>> = {
   primary: [
     { id: 'primary-early', label: 'Early years' },
     { id: 'primary-year-3', label: 'Year 3' },

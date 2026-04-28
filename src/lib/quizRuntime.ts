@@ -1,11 +1,12 @@
 import { answerSet } from '../data/questionCatalog/base'
 import type { Answer, Question, QuestionCatalog, QuestionKind, Topic } from '../data/questionCatalog'
+import type { AgeGroup } from '../data/ageCatalog'
 
 type TrackLike = {
   id: string
   title: string
   discipline: string
-  ageGroup: 'primary' | 'high' | 'university' | 'career'
+  ageGroup: AgeGroup
   skills: string[]
 }
 

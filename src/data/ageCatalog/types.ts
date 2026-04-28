@@ -1,4 +1,4 @@
-export type AgeGroup = 'primary' | 'high' | 'university' | 'career'
+export type AgeGroup = 'preschool' | 'primary' | 'high' | 'university' | 'career-hopper' | 'career' | 'nerd'
 
 export type StageDetail =
   | 'primary-early'
